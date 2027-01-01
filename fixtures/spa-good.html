@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Good SPA</title></head>
+<body>
+  <nav>
+    <a href="/one">One</a>
+    <a href="/two">Two</a>
+  </nav>
+  <main id="view">
+    <h1 tabindex="-1">Home</h1>
+    <p>Home view.</p>
+  </main>
+  <script>
+    const view = document.getElementById('view');
+    document.querySelectorAll('nav a').forEach((a) => {
+      a.addEventListener('click', (event) => {
+        event.preventDefault();
+        history.pushState({}, '', a.getAttribute('href'));
+        view.innerHTML = '<h1 tabindex="-1">' + a.textContent + '</h1><p>' + a.textContent + ' view.</p>';
+        view.querySelector('h1').focus();
+      });
+    });
+  </script>
+</body>
+</html>
