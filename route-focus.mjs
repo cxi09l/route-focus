@@ -11,7 +11,7 @@ function loadPlaywright() {
   throw new Error('route-focus needs playwright or playwright-core installed');
 }
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 
 function parseArgs(argv) {
   const opts = { url: '', routes: [], maxRoutes: 8, json: false, timeout: 15000, headless: true };
@@ -107,6 +107,7 @@ export async function auditRoutes({ url, routes = [], maxRoutes = 8, timeout = 1
     for (const route of targets) {
       await page.goto(url, { waitUntil: 'load', timeout });
       await page.evaluate(() => {
+        window.__rf_marker = 'rf';
         window.__rf_last = null;
         if (!window.__rf_tracking) {
           window.__rf_tracking = true;
@@ -124,6 +125,13 @@ export async function auditRoutes({ url, routes = [], maxRoutes = 8, timeout = 1
         } catch { /* route could not be reached */ }
       }
       await page.waitForTimeout(400);
+      const sameDocument = await page.evaluate(() => window.__rf_marker === 'rf').catch(() => false);
+      if (!sameDocument) {
+        const entry = { route, clicked, focus: null, findings: [{ level: 'info', rule: 'full-page-navigation', message: 'The link loaded a new document instead of swapping the view, so focus follows the browser default.' }] };
+        results.push(entry);
+        if (onRoute) onRoute(entry);
+        continue;
+      }
       const state = await probe(page, route);
       const findings = judge(route, state);
       const entry = { route, clicked, focus: state, findings };
