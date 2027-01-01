@@ -1,0 +1,13 @@
+{
+  "name": "route-focus",
+  "version": "0.1.0",
+  "description": "Check what happens to keyboard focus when a single-page app swaps views",
+  "type": "module",
+  "bin": { "route-focus": "./route-focus.mjs" },
+  "main": "route-focus.mjs",
+  "files": ["route-focus.mjs", "README.md", "LICENSE", "action.yml"],
+  "scripts": { "test": "node test.mjs" },
+  "license": "MIT",
+  "peerDependencies": { "playwright": ">=1.40.0" },
+  "peerDependenciesMeta": { "playwright": { "optional": true } }
+}
