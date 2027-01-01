@@ -16,6 +16,11 @@ async function serve() {
       res.end(await readFile(join(here, 'fixtures/spa-good.html')));
       return;
     }
+    if (path.startsWith('/fullnav')) {
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+      res.end(await readFile(join(here, 'fixtures/spa-fullnav.html')));
+      return;
+    }
     if (path.startsWith('/bad')) {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
       res.end(await readFile(join(here, 'fixtures/spa-bad.html')));
@@ -47,4 +52,11 @@ test('an app that drops focus is reported per route', async () => {
   assert.ok(rules.includes('focus-unmounted'), 'expected focus-unmounted, got ' + rules.join(','));
   assert.ok(rules.includes('no-announcement'), 'expected no-announcement, got ' + rules.join(','));
   assert.equal(summarize(results).errors, 1);
+});
+
+test('a plain link that loads a new document is not reported as a focus bug', async () => {
+  const results = await auditRoutes({ url: base + '/fullnav', routes: ['/fullnav-target'] });
+  assert.equal(results.length, 1);
+  assert.equal(results[0].findings[0].rule, 'full-page-navigation');
+  assert.equal(summarize(results).errors, 0);
 });
