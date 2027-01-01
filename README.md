@@ -27,6 +27,7 @@ route-focus 0.1.0: https://your-app.example
 | `focus-unclear` | warn | Focus stayed on an element from the previous view instead of the new content. |
 | `no-announcement` | warn | Focus did not move and the page has no live region, so assistive tech never learns the view changed. |
 | `announce-via-focus` | info | Focus moved to the new content; make sure the target has a readable name. |
+| `full-page-navigation` | info | The link loaded a new document instead of swapping the view, so focus behaviour is the browser default and nothing is reported. |
 
 Exit code is 1 when any error is found, so it can gate CI.
 
@@ -36,11 +37,12 @@ Exit code is 1 when any error is found, so it can gate CI.
 - `--json` - print the full result as JSON.
 - `--headed` - watch the run in a real browser window.
 - `--timeout 15000` - navigation timeout in ms.
+- A link that loads a new document is reported as `full-page-navigation` and not judged, so real page loads are not counted as focus bugs.
 
 ## GitHub Action
 
 ```yaml
-- uses: cxi09l/route-focus@v0.1.0
+- uses: cxi09l/route-focus@v0.1.1
   with:
     url: https://your-app.example
     routes: /pricing,/docs
