@@ -1,6 +1,6 @@
 {
   "name": "route-focus",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Check what happens to keyboard focus when a single-page app swaps views",
   "type": "module",
   "bin": { "route-focus": "./route-focus.mjs" },
