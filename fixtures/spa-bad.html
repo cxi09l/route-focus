@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Bad SPA</title></head>
+<body>
+  <div id="app">
+    <nav>
+      <a href="/one">One</a>
+      <a href="/two">Two</a>
+    </nav>
+    <main id="view">
+      <h1>Home</h1>
+      <p>Home view.</p>
+    </main>
+  </div>
+  <script>
+    const app = document.getElementById('app');
+    app.querySelectorAll('nav a').forEach((a) => {
+      a.addEventListener('click', (event) => {
+        event.preventDefault();
+        history.pushState({}, '', a.getAttribute('href'));
+        // the whole shell is re-rendered: the focused link is removed from the
+        // document and focus is never moved to the new view
+        app.innerHTML = '<nav><a href="/one">One</a><a href="/two">Two</a></nav>'
+          + '<main id="view"><h1>' + a.textContent + '</h1><p>' + a.textContent + ' view.</p></main>';
+      });
+    });
+  </script>
+</body>
+</html>
